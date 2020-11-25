@@ -5,13 +5,12 @@ npm i -D petzel
 ```
 
 If you want to use `npm test | npm t`, in your `package.json`:
-Replace `test/main.js` with the path of the entry point of your tests.
 
-```json
+```js
 {
 	"name": "my-package",
 	"scripts": {
-		"test": "npx node test/main.js"
+		"test": "npx node test/main.js" // Replace test/main.js with the entry point of your tests
 	},
 	"devDependencies": {
 		"petzl": "^1.0.0"
