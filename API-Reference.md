@@ -1,5 +1,3 @@
-## API Reference
-
 ### `afterEach(fn)`
 Runs a function after each test in the context its finished. If a function is `async`, `afterEach` will be called after the promise resolves.
 If the function is `async`, it will be resolved before moving to the next test.
