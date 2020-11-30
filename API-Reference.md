@@ -30,7 +30,7 @@ it("should insert a user", async () => {
 
 it("should find all users", async () => {
     const users = await database.find();
-    assert.strictEquals(users.length, 0);
+    assert.strictEqual(users.length, 0);
 });
 ```
 Note: If the `bubbleHooks` option is set to `true`, `beforeEach` and `afterEach` will be called after each test in it's own context **and any tests in child contexts**, but not in parent contexts. <br>
@@ -54,13 +54,13 @@ beforeEach(async () => {
 it("should insert a user ", async () => {
     await database.insert({ name: "billy", id: 2 });
     const users = await database.find();
-    assert.strictEquals(users.length, 2);
+    assert.strictEqual(users.length, 2);
 });
 
 
 it("should find all users", async () => {
     const users = await database.find();
-    assert.strictEquals(users.length, 1);
+    assert.strictEqual(users.length, 1);
 });
 ```
 ### `describe(title, fn)`
@@ -79,7 +79,7 @@ const dogs = [
 
 describe("my dogs", () => {
     it("should check if they're all home", () => {
-        assert.strictEquals(dogs.length, 2);
+        assert.strictEqual(dogs.length, 2);
     });
    
     it("should make sure they're cute", () => {
