@@ -56,7 +56,8 @@ it("should find all users", async () => {
 ```
 ### `describe(title, fn)`
 
-Groups together related tests, also creating a new hooks context.
+Groups together related tests, also creating a new hooks context. <br>
+The function passed to `describe` **must be synchronous**. You should also avoid doing anything other than calling `petzl` API methods in this block.
 
 ```js
 const { it, describe } = require("petzl")
@@ -81,4 +82,38 @@ describe("my dogs", () => {
 ```
 
 ### `it(title, fn`
+
+Runs a function that either passes (does not throw an exception) or fails (throws an exception).
+
+```js
+const { it } = require("petzl")
+const assert = require("assert");
+
+it("should confirm math is real", () => {
+    assert(1 + 1 === 2); 
+});
+
+// You do not need to use 'assert', you can use any assertion library, or none!
+
+// chai
+
+it("should confirm math is real", () => {
+    expect(1 + 1).to.equal(2); 
+});
+
+// unexpected
+
+it("should confirm math is real", () => {
+    expect(1 + 1, "to be", 2);
+});
+
+// none
+it("should confirm math is real", () => {
+    if (1 + 1 !== 2) {
+        throw new Error("The simulation is broken");
+    }
+});
+
+```
+
 ### `configure(options)`
