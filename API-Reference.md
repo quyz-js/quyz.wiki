@@ -1,57 +1,84 @@
 ### `afterEach(fn)`
-Runs a function after each test in the context its finished. If a function is `async`, `afterEach` will be called after the promise resolves.
-If the function is `async`, it will be resolved before moving to the next test.
+
+Runs a function after each test in the context it was called in. <br>
+If the function is `async`, petzl will wait for the function to finish before continuing.
+
 
 ```js
+const { it, describe, afterEach } = require("petzl")
+const assert = require("assert");
 
-// the callback will run after 'async test 1', 'test 2', 'test 3'
+const database = createDatebase();
 
-afterEach(async ()=>{
-    await someAsyncOperation()
-    console.log("after");
+afterEach(() => {
+    database.clear()
 });
 
-test("async test 1", async () => {});
-test("test 2", () => {});
-test("test 3", () => {});
+it("should insert a user", async () => {
+    const response = await database.insert({ name: "bob", id: 1 });
+    assert(response.success);
+});
+
+it("should find all users", async () => {
+    const users = await database.find();
+    assert.strictEquals(users.length, 0);
+});
 ```
-```js
-// the callback will run after test1 and test2, but not after any of the grouped tests.
-
-afterEach(()=>{
-    console.log("after");
-});
-
-test("test 1", () => {});
-
-describe("grouped", () => {
-    test("grouped test 1", () => {});
-    test("grouped test 2", () => {});
-});
-
-test("test 2", () => {});
-```
-
-Note: If the `bubbleHooks` option is set to `true`, `beforeEach` and `afterEach` will be called after each test in it's own context **and any tests in child contexts**. <br>
-Example:
-```js
-// the callback will run after test1 and test2, and after each of the grouped tests.
-
-afterEach(()=>{
-    console.log("after");
-});
-
-test("test 1", () => {});
-
-describe("grouped", () => {
-    test("grouped test 1", () => {});
-    test("grouped test 2", () => {});
-});
-
-test("test 2", () => {});
-```
+Note: If the `bubbleHooks` option is set to `true`, `beforeEach` and `afterEach` will be called after each test in it's own context **and any tests in child contexts**, but not in parent contexts. <br>
 
 ### `beforeEach(fn)`
-### `configure(options)`
+
+Runs a function before each test in the context it was called in. <br>
+If the function is `async`, petzl will wait for the function to finish before continuing.
+
+```js
+const { it, describe, beforeEach } = require("petzl");
+const assert = require("assert");
+
+const database = createDatebase();
+
+beforeEach(async () => {
+   database.clear()
+   await database.insert({ user: "bob});
+});
+
+it("should insert a user ", async () => {
+    await database.insert({ name: "billy", id: 2 });
+    const users = await database.find();
+    assert.strictEquals(users.length, 2);
+});
+
+
+it("should find all users", async () => {
+    const users = await database.find();
+    assert.strictEquals(users.length, 1);
+});
+```
 ### `describe(title, fn)`
+
+Groups together related tests, also creating a new hooks context.
+
+```js
+const { it, describe } = require("petzl")
+const assert = require("assert");
+
+const dogs = [
+    { name: "buddha", cuteness: 10 }, 
+    { name: "buddy", cuteness: 9 }
+];
+
+describe("my dogs", () => {
+    it("should check if they're all home", () => {
+        assert.strictEquals(dogs.length, 2);
+    });
+   
+    it("should make sure they're cute", () => {
+       for (const dog of dogs) {
+           assert(dog.cuteness > 8);
+       }; 
+    });
+});
+```
+
 ### `it(title, fn`
+### `configure(options)`
