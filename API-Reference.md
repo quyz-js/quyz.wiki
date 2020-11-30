@@ -1,3 +1,13 @@
+<h3> Main Topics<h3>
+<h4>
+  <ul>
+    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#aftereachfn">afterEach(fn)</a> <br> </li>
+    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#beforeeachfn">beforeEach(fn)</a> <br> </li>
+    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#describetitle-fn">describe(title, fn)</a> <br> </li>
+    <li> <a href="https://github.com/petzljs/petzl/wiki/Recipes">Recipes</a> <br> </li>
+  </ul>
+</h4>
+
 ### `afterEach(fn)`
 
 Runs a function after each test in the context it was called in. <br>
