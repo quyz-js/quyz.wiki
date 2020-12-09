@@ -1,9 +1,9 @@
 <h4>
   <ul>
-    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#aftereachfn">afterEach(fn)</a> <br> </li>
-    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#beforeeachfn">beforeEach(fn)</a> <br> </li>
-    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#describetitle-fn">describe(title, fn)</a> <br> </li>
-    <li> <a href="https://github.com/petzljs/petzl/wiki/API-Reference#ittitle-fn">it(title, fn)</a> <br> </li>
+    <li> <a href="https://github.com/quyz-js/quyz/wiki/API-Reference#aftereachfn">afterEach(fn)</a> <br> </li>
+    <li> <a href="https://github.com/quyz-js/quyz/wiki/API-Reference#beforeeachfn">beforeEach(fn)</a> <br> </li>
+    <li> <a href="https://github.com/quyz-js/quyz/wiki/API-Reference#describetitle-fn">describe(title, fn)</a> <br> </li>
+    <li> <a href="https://github.com/quyz-js/quyz/wiki/API-Reference#ittitle-fn">it(title, fn)</a> <br> </li>
   </ul>
 </h4>
 
@@ -14,7 +14,7 @@ If the function is `async`, petzl will wait for the function to finish before co
 
 
 ```js
-const { it, describe, afterEach } = require("petzl")
+const { it, describe, afterEach } = require("quyz")
 const assert = require("assert");
 
 const database = createDatebase();
@@ -41,7 +41,7 @@ Runs a function before each test in the context it was called in. <br>
 If the function is `async`, petzl will wait for the function to finish before continuing.
 
 ```js
-const { it, describe, beforeEach } = require("petzl");
+const { it, describe, beforeEach } = require("quyz");
 const assert = require("assert");
 
 const database = createDatebase();
@@ -66,10 +66,10 @@ it("should find all users", async () => {
 ### `describe(title, fn)`
 
 Groups together related tests, also creating a new hooks context. <br>
-The function passed to `describe` **must be synchronous**. You should also avoid doing anything other than calling `petzl` API methods in this block.
+The function passed to `describe` **must be synchronous**. You should also avoid doing anything other than calling `quyz` API methods in this block.
 
 ```js
-const { it, describe } = require("petzl")
+const { it, describe } = require("quyz")
 const assert = require("assert");
 
 const dogs = [
@@ -95,7 +95,7 @@ describe("my dogs", () => {
 Runs a function that either passes (does not throw an exception) or fails (throws an exception).
 
 ```js
-const { it } = require("petzl")
+const { it } = require("quyz")
 const assert = require("assert");
 
 it("should confirm math is real", () => {
