@@ -14,8 +14,7 @@ If the function is `async`, petzl will wait for the function to finish before co
 
 
 ```js
-const { it, describe, afterEach } = require("quyz")
-const assert = require("assert");
+const { it, describe, afterEach, assert } = require("quyz")
 
 const database = createDatebase();
 
@@ -41,8 +40,7 @@ Runs a function before each test in the context it was called in. <br>
 If the function is `async`, petzl will wait for the function to finish before continuing.
 
 ```js
-const { it, describe, beforeEach } = require("quyz");
-const assert = require("assert");
+const { it, describe, beforeEach, assert } = require("quyz");
 
 const database = createDatebase();
 
@@ -66,12 +64,12 @@ it("should find all users", async () => {
 ### `describe(title, fn)`
 
 Groups together related tests, also creating a new hooks context. <br>
-The function passed to `describe` **must be synchronous**. You should also avoid doing anything other than calling `quyz` API methods in this block.
+Unlike many other testing frameworks, describe blocks can be asynchronous, meaning that tests can be defined asynchronously.  
 
 ```js
-const { it, describe } = require("quyz")
-const assert = require("assert");
+const { it, describe, assert } = require("quyz")
 
+// Sync
 const dogs = [
     { name: "buddha", cuteness: 10 }, 
     { name: "buddy", cuteness: 9 }
@@ -87,6 +85,17 @@ describe("my dogs", () => {
            assert(dog.cuteness > 8);
        }; 
     });
+});
+
+// async
+
+describe ("dogs", async () => {
+    const dogData = await fetch("https://dog.ceo/api/breeds/image/random");
+    
+    it("should have returned success message", () => {
+        assert.strictEquals(dogData.status, "success");
+    })
+
 });
 ```
 
@@ -124,5 +133,3 @@ it("should confirm math is real", () => {
 });
 
 ```
-
-### `configure(options)`
